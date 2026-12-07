@@ -1,10 +1,292 @@
 {
   "meta": {
     "schema_version": 1,
-    "updated_at": "2026-11-26",
-    "count": 60
+    "updated_at": "2026-12-07",
+    "count": 64
   },
   "datasets": [
+    {
+      "id": "dexengine",
+      "name": "DexEngine",
+      "org": "POSTECH / RLWRLD",
+      "source_url": "https://huggingface.co/datasets/Wongyun/DexEngine",
+      "download_url": "https://huggingface.co/datasets/Wongyun/DexEngine",
+      "platform": "dual_arm",
+      "source_type": "sim",
+      "robots": [
+        "RB-Y1（双臂 7-DoF）",
+        "Wuji 2 / SharpA Wave / XHand Pro / Tesollo DG-5F-S 灵巧手"
+      ],
+      "modalities": [
+        "rgb",
+        "depth",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "灵巧操作",
+        "双臂操作",
+        "人类数据重定向",
+        "物理仿真"
+      ],
+      "scale": {
+        "episodes": 297985,
+        "hours": 496.3,
+        "size_tb": 2.5
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "按源数据集区分：ODbL 1.0 / CC BY 4.0 / CC BY-NC-SA 4.0 / CC BY-NC 4.0 / CC BY-SA 4.0",
+      "license_url": "https://huggingface.co/datasets/Wongyun/DexEngine#license",
+      "train_use": "research_only",
+      "commercial_use": "research_only",
+      "redistribution": "restricted",
+      "first_seen": "2026-12-07",
+      "last_updated": "2026-11-29",
+      "summary": "Isaac Lab 把 6 个人类数据集重定向为 RB-Y1 灵巧操作数据，29.8 万段。",
+      "notes": "论文 2026-11-25 发布，数据于 2026-11-26 统计；六种源数据共 18,439 段人类片段，生成 59,594 条轨迹并按 5 种外观渲染为 297,985 段；完整版含 9 个源数据集共 329,350 段，GRAB、ARCTIC、H2O 因许可不可再分发；每段含左目、右目与第三人称视频，左目 uint16 深度、力与头部位姿；状态/动作为 50 Hz，视频 30 fps；HOT3D 与 HRDexDB 限非商业，其余按 CC BY 或 ODbL；HF 门控需申请。",
+      "format_detail": {
+        "container": "Parquet + MP4 + NumPy（tar 分片）",
+        "fields": [
+          "observation.images.ego_left",
+          "observation.images.ego_right",
+          "observation.images.exo",
+          "observation.state",
+          "action",
+          "depth",
+          "forces",
+          "head_view",
+          "task_index"
+        ],
+        "fps": 30
+      },
+      "tree": "DexEngine/\n├─ catalog/\n│  └─ episodes.parquet\n├─ wuji2/\n│  ├─ dexcanvas/\n│  │  ├─ aug/\n│  │  ├─ orig/\n│  │  └─ shards/\n│  ├─ hocap/\n│  └─ ...（另 4 个源数据集）\n├─ sharpa/\n│  └─ ...（同结构）\n├─ xhandpro/\n│  └─ ...（同结构）\n├─ tesollo/\n│  └─ ...（同结构）\n├─ shipped_inputs/\n│  ├─ generation.tar\n│  ├─ taco_convex.tar\n│  └─ ...（4 个 tar 与 SHA256SUMS.*）\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "provided",
+        "eef_pose": "unknown"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "ego",
+          "third_person"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "wake-egocentric-1000h",
+      "name": "Wake Egocentric 1000h",
+      "org": "Wake",
+      "source_url": "https://huggingface.co/datasets/wake-inc/egocentric-1000h",
+      "download_url": "https://huggingface.co/datasets/wake-inc/egocentric-1000h",
+      "platform": "multi",
+      "source_type": "human",
+      "modalities": [
+        "rgb",
+        "language"
+      ],
+      "task_types": [
+        "第一视角视频",
+        "家务",
+        "商业作业",
+        "精细操作"
+      ],
+      "scale": {
+        "episodes": 8410,
+        "hours": 1005.35
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-07",
+      "last_updated": "2026-12-04",
+      "summary": "Wake 1005 小时第一视角工作视频，8410 段含同步 IMU 与任务标签。",
+      "notes": "1,112 名采集者、50 个国家、65 种设备；1.086 亿帧、30 fps、H.264 重编码；约 200 项微观、家务与商业任务；无手部跟踪，observation.state 与 action 全为占位零；IMU 含加速度、角速度与四元数；视频无音轨与位置元数据；门控自动审批，禁止用于身份识别、跟踪或监控。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.ego",
+          "observation.state",
+          "action",
+          "observation.imu.accel",
+          "observation.imu.gyro",
+          "observation.imu.orientation",
+          "timestamp",
+          "frame_index",
+          "episode_index",
+          "index",
+          "task_index"
+        ],
+        "fps": 30,
+        "video_codec": "h264"
+      },
+      "tree": "egocentric-1000h/\n├─ data/\n│  └─ chunk-000/\n│     ├─ file-000.parquet\n│     └─ ...（共 9 个 chunk）\n├─ meta/\n│  ├─ episodes/chunk-000/\n│  ├─ info.json\n│  ├─ stats.json\n│  └─ tasks.parquet\n├─ videos/\n│  └─ observation.images.ego/\n│     └─ chunk-000/\n├─ .gitattributes\n└─ README.md",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 1,
+        "views": [
+          "ego"
+        ],
+        "proprioception": "not_provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "sawman",
+      "name": "SAWMAN Six-View Aerial Action Clips",
+      "org": "EmbodiedCity",
+      "source_url": "https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset",
+      "download_url": "https://huggingface.co/datasets/EmbodiedCity/SAWMAN-Dataset",
+      "platform": "mobile",
+      "source_type": "sim",
+      "modalities": [
+        "rgb",
+        "language"
+      ],
+      "task_types": [
+        "空中导航",
+        "世界模型",
+        "动作条件视频",
+        "六视角"
+      ],
+      "scale": {
+        "episodes": 352942
+      },
+      "data_format": "WebDataset",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-07",
+      "last_updated": "2026-11-30",
+      "summary": "AirSim 六视角无人机动作条件视频，35.3 万段，覆盖 15 个仿真环境。",
+      "notes": "每条 21 帧、21 fps，960x640 画布按左、前、右、上、后、下排成 6 个 320x320 面板；含 95,743 段原始动作、时间反转与视角重映射增强，共 352,942 段；动作仅 6 类 10 米平移，标注含环境、动作与训练提示词；场景资产、标定、位姿日志与采集报告均未随包发布。",
+      "format_detail": {
+        "container": "WebDataset TAR（MP4 + JSON）",
+        "fields": [
+          "video",
+          "*.mp4",
+          "json.prompt"
+        ],
+        "fps": 21,
+        "resolution": "960x640（6×320x320）"
+      },
+      "tree": "SAWMAN-Dataset/\n├─ shards/\n│  ├─ env00-forward-0000.tar\n│  └─ ...\n├─ catalog.json\n├─ manifest.json\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "not_provided",
+        "extrinsics": "not_provided",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 6,
+        "views": [
+          "third_person"
+        ],
+        "proprioception": "not_provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "spatial-reasoning-vla-sft",
+      "name": "Spatial Reasoning VLA SFT",
+      "org": "nerako",
+      "source_url": "https://huggingface.co/datasets/nerako/Spatial-Reasoning-VLA-SFT",
+      "download_url": "https://huggingface.co/datasets/nerako/Spatial-Reasoning-VLA-SFT",
+      "platform": "single_arm",
+      "source_type": "sim",
+      "robots": [
+        "Franka 机械臂（Isaac Sim）",
+        "Robotiq 夹爪"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "空间推理",
+        "抓取",
+        "桌面操作",
+        "语言指令"
+      ],
+      "scale": {
+        "episodes": 20800
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "train_use": "research_only",
+      "commercial_use": "research_only",
+      "redistribution": "restricted",
+      "first_seen": "2026-12-07",
+      "last_updated": "2026-12-05",
+      "summary": "Isaac Sim 中 Franka 单臂的 2.08 万段空间推理抓取示教，含外部与腕部视角。",
+      "notes": "Stage 2 分两个仓库发布，各 10,400 段、约 86 万帧，合计 20,800 段；4 个场景，每场景 6 类空间关系英文指令；外部与腕部相机各 224x224、15 Hz，均含干净视角与去除干扰物的同步重渲染；状态与动作为 7 关节加夹爪；标注含目标中心像素与夹爪相对向量；仅限非商业；README 未给出 Franka 具体子型号。",
+      "format_detail": {
+        "container": "Parquet + MP4（tar 分片）",
+        "fields": [
+          "observation.images.external",
+          "observation.images.wrist",
+          "observation.state",
+          "action",
+          "meta/episodes.jsonl",
+          "meta/tasks.jsonl"
+        ],
+        "fps": 15,
+        "resolution": "224x224"
+      },
+      "tree": "Spatial-Reasoning-VLA-SFT/\n├─ stage2/\n│  ├─ shards/\n│  │  ├─ episodes-000000-000259.tar\n│  │  └─ ...\n│  ├─ partition-metadata.tar\n│  ├─ release.json\n│  ├─ README.md\n│  ├─ LICENSE\n│  └─ NOTICES.md\n├─ restore.py\n├─ stage_release_restore.py\n├─ README.md\n├─ LICENSE\n└─ NOTICES.md",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
     {
       "id": "awaken-human-800h",
       "name": "Awaken-Human 800h",

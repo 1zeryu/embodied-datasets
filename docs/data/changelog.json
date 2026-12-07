@@ -1,9 +1,37 @@
 {
   "meta": {
-    "updated_at": "2026-11-26",
-    "entries": 11
+    "updated_at": "2026-12-07",
+    "entries": 12
   },
   "entries": [
+    {
+      "date": "2026-12-07",
+      "added": [
+        {
+          "id": "dexengine",
+          "name": "DexEngine",
+          "summary": "Isaac Lab 把 6 个人类数据集重定向为 RB-Y1 灵巧操作数据，29.8 万段。"
+        },
+        {
+          "id": "wake-egocentric-1000h",
+          "name": "Wake Egocentric 1000h",
+          "summary": "Wake 1005 小时第一视角工作视频，8410 段含同步 IMU 与任务标签。"
+        },
+        {
+          "id": "sawman",
+          "name": "SAWMAN Six-View Aerial Action Clips",
+          "summary": "AirSim 六视角无人机动作条件视频，35.3 万段，覆盖 15 个仿真环境。"
+        },
+        {
+          "id": "spatial-reasoning-vla-sft",
+          "name": "Spatial Reasoning VLA SFT",
+          "summary": "Isaac Sim 中 Franka 单臂的 2.08 万段空间推理抓取示教，含外部与腕部视角。"
+        }
+      ],
+      "updated": [],
+      "total": 64,
+      "note": "跳过：InfoBayAI 两个数据集的仓库仅含样本，完整数据需商业授权；PHANES-AI/TouchWAM-HumanoidEveryday 为 USC-GVL Humanoid Everyday 的再加工；QuangNguyen22/vitra-lerobot-v3 为 Ego4D 的 LeRobot 转换；yzzhao/robotwin-clean-tcp-subtasks 为 RoboTwin-Clean 再打包；Flying-Intelligence/UAV-VLA-Track 仅有内部打包说明，无采集方式与许可证；AI45Research/ManipulationArena 为智能体安全基准而非机器人轨迹；Nexdata-kr 仍仅含宣传材料；其余为样本或单任务小规模上传。复查 33 条 calibration 为 unknown 的记录，未发现新的标定文件或深度目录。"
+    },
     {
       "date": "2026-11-26",
       "added": [
