@@ -1,9 +1,90 @@
 {
   "meta": {
-    "updated_at": "2026-12-07",
-    "entries": 12
+    "updated_at": "2026-12-13",
+    "entries": 14
   },
   "entries": [
+    {
+      "date": "2026-12-13",
+      "added": [
+        {
+          "id": "vla-arena-l0-l",
+          "name": "VLA-Arena Dataset (L0 - Large)",
+          "summary": "VLA-Arena 仿真单臂 60 项 L0 任务，3,018 段第三人称与腕部示教，10 Hz 重渲染。"
+        },
+        {
+          "id": "libero-ego",
+          "name": "LIBERO-Ego",
+          "summary": "LIBERO 场景内 Quest 3 采集的 2,000 段第一视角双手示教，覆盖 40 项任务。"
+        },
+        {
+          "id": "responsible-robot-bench",
+          "name": "ResponsibleRobotBench Dataset",
+          "summary": "RRB 仿真器 17 项安全操作任务的 8,530 段示教，含全程与子任务两种语言标注。"
+        },
+        {
+          "id": "agentic-vla-sft",
+          "name": "Agentic VLA SFT Complete",
+          "summary": "Franka 仿真中 39 项任务的 15,193 段成功示教，含外部与腕部双视角及成功标记。"
+        }
+      ],
+      "updated": [],
+      "total": 77,
+      "note": "跳过 qure-science 手术缝合示教（30 天研究评估许可的受限样本）、OctagonAIDevs 与 x-square-robot XRZero（商业数据预览）、intelligencefactorylabs UMI 触觉（0.56 小时预览）、HANN Intelligence（仅规格卡）、NJU-LINK/EmbodiedExploreBench（交互式智能体评测、无机器人轨迹）、AgiBot-PhysiOmniDuplex-Bench（HRI 视频回放评测）、UCSC-VLAA/OpenEmbed-WebPool（图文数据）、scalingX 实验室仪器（MuJoCo 资产）、ludo-robotics/ludius-bench（场景与资产包）、RealPhysicalAI/rlbench_4 与 RobbinWang123/UNITAS-LIBERO 等既有基准再打包、nerako/agentic-vla-sft（complete 版本的子集）；LIBERO-Ego 之外的 LIBERO/CALVIN 再上传与 rollout 日志不单列。复查 46 条 calibration 含 unknown 的记录：CJET/ChunJianTech 的 camera yaml、xphi-industrial-egocentric 与 nut-3-tactile 仓库返回 401，可见文件树中未发现新的标定或深度文件。"
+    },
+    {
+      "date": "2026-12-12",
+      "added": [
+        {
+          "id": "heir",
+          "name": "HEIR",
+          "summary": "Galaxea R1 Lite 移动双臂机器人 300 场人机协作示教，含人眼视角与 1,838 段任务。"
+        },
+        {
+          "id": "ego-atlas",
+          "name": "EgoAtlas",
+          "summary": "FPV Labs 的 1,000 小时真实工作第一视角双目视频，覆盖 118 个现场与 21 个行业。"
+        },
+        {
+          "id": "zego",
+          "name": "ZEGO",
+          "summary": "从开放网络视频筛选的 3.94 万小时第一视角操作片段，仅发布剪辑边界与手部标注。"
+        },
+        {
+          "id": "form-hoi",
+          "name": "FORM-HOI",
+          "summary": "NVIDIA 四视角 RGB-D 人物交互数据，4,135 段 29.1 小时，含人体与物体 6DoF 轨迹。"
+        },
+        {
+          "id": "cjet-ego",
+          "name": "CJET EGO Dataset",
+          "summary": "春鉴科技开源的 1,000 小时第一视角视频，覆盖农业、餐饮、工业、物流等 11 类场景。"
+        },
+        {
+          "id": "pbench-real",
+          "name": "PBench-Real",
+          "summary": "SO-101 真机桌面操作数据，4 类场景 48 项任务共 1,326 段，与仿真版一一对应。"
+        },
+        {
+          "id": "pbench-sim",
+          "name": "PBench-Sim",
+          "summary": "SO-101 的 MuJoCo 数字孪生桌面操作数据，1,326 段 48 项任务，与真机版配对。"
+        },
+        {
+          "id": "tron2-manipulation",
+          "name": "TRON 2 Manipulation Dataset",
+          "summary": "LimX TRON 2 真机遥操作数据，6 项任务共 13,050 段、93.1 小时，含头部与双腕视角。"
+        },
+        {
+          "id": "propri-mem",
+          "name": "ProPriMem (POMDP-Bench)",
+          "summary": "双臂真机与公开基准混合的 53 项任务进度估计数据，2,209 段轨迹、211 万步。"
+        }
+      ],
+      "updated": [],
+      "total": 73,
+      "note": "跳过 JingLianWen-Technology/EgoHex-Manip：仓库仅含 README，无实际数据文件，需联系作者；AmurBear/SUDA-Bench：UAV-FLOW++ 仿真重放评测且未声明许可证；InternRobotics/FACET：既有数据集的过滤与标注工具；ACT3D/Act3D-data：仅问答标注、无轨迹；grillab/spatialdex：基于 VITRA-1M 的再加工；chenxinzhe0723/OASIS-Datasets：LIBERO 与 CALVIN 再打包；Tommoro-AI/twofinger-1500h：多来源聚合且许可逐源不同；allenai/RobotDLSS-MolmoSpaces：MolmoBot 数据的再渲染；yuxianglai117/x-as-policies：策略 rollout 日志；drisya-ego/ego-manip-v0.1 与 origin-data-lab 农产品打包：商业数据集的免费样例。limxdynamics 六个任务仓库合并为 tron2-manipulation 单条。复查 36 条 calibration 含 unknown 的记录，未发现新的标定文件；xphi-industrial-egocentric 与 nut-3-tactile 仓库返回 401，无法复核。"
+    },
     {
       "date": "2026-12-07",
       "added": [

@@ -1,10 +1,952 @@
 {
   "meta": {
     "schema_version": 1,
-    "updated_at": "2026-12-07",
-    "count": 64
+    "updated_at": "2026-12-13",
+    "count": 77
   },
   "datasets": [
+    {
+      "id": "vla-arena-l0-l",
+      "name": "VLA-Arena Dataset (L0 - Large)",
+      "org": "PKU-Alignment / RealPhysicalAI",
+      "source_url": "https://huggingface.co/datasets/RealPhysicalAI/vla_arena_L0_L",
+      "download_url": "https://huggingface.co/datasets/RealPhysicalAI/vla_arena_L0_L",
+      "platform": "single_arm",
+      "source_type": "sim",
+      "robots": [
+        "Franka Emika Panda"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "桌面操作",
+        "安全约束",
+        "分布外泛化",
+        "长时程任务",
+        "VLA 评测"
+      ],
+      "scale": {
+        "episodes": 3018,
+        "hours": 10.05
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-13",
+      "last_updated": "2026-12-11",
+      "summary": "VLA-Arena 仿真单臂 60 项 L0 任务，3,018 段第三人称与腕部示教，10 Hz 重渲染。",
+      "notes": "在 VLA-Arena 仿真器中把原始示教重渲染为 256x256、10 Hz，重放并按成功率筛选后保留 60 项任务、3,018 段；实际 parquet 同时含 image 与 wrist_image，而 README 称只保留第三人称相机；状态 8 维、动作 7 维末端位姿加夹爪；无深度与相机标定文件。",
+      "format_detail": {
+        "container": "Parquet（图像内嵌）",
+        "fields": [
+          "image",
+          "wrist_image",
+          "state",
+          "actions",
+          "task_index",
+          "timestamp",
+          "frame_index",
+          "episode_index"
+        ],
+        "fps": 10,
+        "resolution": "256x256",
+        "video_codec": "raw"
+      },
+      "tree": "vla_arena_L0_L/\n├─ data/\n│  ├─ chunk-000/\n│  │  ├─ episode_000000.parquet\n│  │  └─ ...\n│  ├─ chunk-001/\n│  ├─ chunk-002/\n│  └─ chunk-003/\n├─ meta/\n│  ├─ episodes.jsonl\n│  ├─ episodes_stats.jsonl\n│  ├─ info.json\n│  └─ tasks.jsonl\n├─ norm_stats.json\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "libero-ego",
+      "name": "LIBERO-Ego",
+      "org": "LIBERO-Ego 团队",
+      "source_url": "https://huggingface.co/datasets/LIBERO-Ego/LIBERO-Ego",
+      "download_url": "https://huggingface.co/datasets/LIBERO-Ego/LIBERO-Ego",
+      "platform": "single_arm",
+      "source_type": "human",
+      "robots": [
+        "Franka Emika Panda（LIBERO 仿真）"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "language"
+      ],
+      "task_types": [
+        "桌面操作",
+        "抓取与放置",
+        "长时程任务",
+        "人类示教"
+      ],
+      "scale": {
+        "episodes": 2000,
+        "hours": 3.35
+      },
+      "data_format": "HDF5 + MP4",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-13",
+      "last_updated": "2026-11-24",
+      "summary": "LIBERO 场景内 Quest 3 采集的 2,000 段第一视角双手示教，覆盖 40 项任务。",
+      "notes": "VR 内裸手追踪，62.5 Hz、640x480 H.264，每任务 50 段；HDF5 含头部相机内参 camera_K、逐帧 c2w 外参与双手各 25 关节姿态；calibration JSON 给出相机均值位姿与手到夹爪映射；数据只有人类手部轨迹，无机器人关节或动作，机器人重放仅用于认证；仿真状态与场景模型计划后续发布；数据 CC BY 4.0、代码 MIT。",
+      "format_detail": {
+        "container": "HDF5 + MP4",
+        "fields": [
+          "camera_K",
+          "frames/camera_c2w",
+          "frames/hand_pos",
+          "frames/hand_quat",
+          "frames/hand_valid",
+          "frames/t",
+          "attrs/language"
+        ],
+        "fps": 62.5,
+        "resolution": "640x480",
+        "video_codec": "h264"
+      },
+      "tree": "LIBERO-Ego/\n├─ demos/\n│  ├─ libero_10/task00/\n│  │  ├─ demo_00.hdf5\n│  │  ├─ demo_00.mp4\n│  │  └─ ...\n│  ├─ libero_goal/task00/\n│  ├─ libero_object/task00/\n│  └─ libero_spatial/task00/\n├─ calibration/\n│  ├─ libero_10/task00.json\n│  ├─ libero_goal/task00.json\n│  ├─ libero_object/task00.json\n│  └─ libero_spatial/task00.json\n├─ manifest.jsonl\n├─ tasks.json\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "provided",
+        "extrinsics": "provided",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 1,
+        "views": [
+          "ego"
+        ],
+        "proprioception": "not_provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "responsible-robot-bench",
+      "name": "ResponsibleRobotBench Dataset",
+      "org": "ResponsibleRobotBench",
+      "source_url": "https://huggingface.co/datasets/responsible-robot-benchmark/ResponsibleRobotBench-Dataset",
+      "download_url": "https://huggingface.co/datasets/responsible-robot-benchmark/ResponsibleRobotBench-Dataset",
+      "platform": "single_arm",
+      "source_type": "sim",
+      "robots": [
+        "Franka Emika Panda（RRB 仿真）"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "安全操作",
+        "桌面操作",
+        "长时程任务",
+        "子任务分段"
+      ],
+      "scale": {
+        "episodes": 8530,
+        "hours": 25.81,
+        "size_tb": 0.1
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "unknown",
+      "train_use": "unknown",
+      "commercial_use": "unknown",
+      "redistribution": "unknown",
+      "first_seen": "2026-12-13",
+      "last_updated": "2026-11-25",
+      "summary": "RRB 仿真器 17 项安全操作任务的 8,530 段示教，含全程与子任务两种语言标注。",
+      "notes": "由 RRB 官方采集器生成，20 fps、128x128 前视与腕部相机；每段源 episode 用全程指令与子任务指令各写一遍，故 4,265 段源数据对应 8,530 段 LeRobot 记录；rrb_safe17_v1 3,400 段，rrb_atomic17_v2 5,130 段并附绝对末端位姿；仅保留终态安全且任务成功的样本；卡片标 license: other 但未给出许可证名称或文本，按 unknown 处理。",
+      "format_detail": {
+        "container": "Parquet（图像内嵌）",
+        "fields": [
+          "image",
+          "wrist_image",
+          "state",
+          "actions",
+          "actions_abs",
+          "task"
+        ],
+        "fps": 20,
+        "resolution": "128x128",
+        "video_codec": "raw"
+      },
+      "tree": "ResponsibleRobotBench-Dataset/\n├─ rrb_safe17_v1/\n│  ├─ data/chunk-000/\n│  │  └─ episode_000000.parquet\n│  ├─ meta/\n│  └─ rrb_conversion.json\n├─ rrb_atomic17_v2/\n│  ├─ data/chunk-000/\n│  │  └─ episode_000000.parquet\n│  ├─ meta/\n│  └─ rrb_conversion.json\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "agentic-vla-sft",
+      "name": "Agentic VLA SFT Complete",
+      "org": "nerako",
+      "source_url": "https://huggingface.co/datasets/nerako/agentic-vla-sft-complete-20261130",
+      "download_url": "https://huggingface.co/datasets/nerako/agentic-vla-sft-complete-20261130",
+      "platform": "single_arm",
+      "source_type": "sim",
+      "robots": [
+        "Franka Emika Panda（仿真）",
+        "Robotiq 夹爪"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "抓取与放置",
+        "桌面操作",
+        "语言指令",
+        "智能体数据生成"
+      ],
+      "scale": {
+        "episodes": 15193,
+        "hours": 30.06,
+        "size_tb": 0.1
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "unknown",
+      "train_use": "unknown",
+      "commercial_use": "unknown",
+      "redistribution": "unknown",
+      "first_seen": "2026-12-13",
+      "last_updated": "2026-11-30",
+      "summary": "Franka 仿真中 39 项任务的 15,193 段成功示教，含外部与腕部双视角及成功标记。",
+      "notes": "源数据为 5,120 段既有 HF 输入加 10,073 段本地采集，冻结于 2026-11-30；15 Hz、224x224 H.264 双路视频，状态与动作均为 7 关节加夹爪，动作是绝对关节目标；含 done、is_success、reward 与 policy_query 诊断字段；覆盖 64 个资产、4 个场景；卡片未声明许可证，按 unknown 处理。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "image",
+          "wrist_image",
+          "state",
+          "actions",
+          "done",
+          "is_success",
+          "reward",
+          "policy_query",
+          "task_index"
+        ],
+        "fps": 15,
+        "resolution": "224x224",
+        "video_codec": "h264"
+      },
+      "tree": "agentic-vla-sft-complete-20261130/\n├─ data/\n│  └─ chunk-000/\n│     ├─ episode_000000.parquet\n│     └─ ...\n├─ videos/\n│  └─ chunk-000/\n│     ├─ image/\n│     └─ wrist_image/\n├─ meta/\n│  ├─ episodes.jsonl\n│  ├─ episodes_stats.jsonl\n│  ├─ info.json\n│  └─ tasks.jsonl\n├─ provenance/\n│  └─ chunk-000/\n├─ native_arrays/\n├─ historical/\n├─ source_index.jsonl\n├─ release.json\n├─ coverage.json\n├─ checksums.jsonl\n├─ collection_scope.json\n├─ merge_report.json\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "provided"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "heir",
+      "name": "HEIR",
+      "org": "北京智源人工智能研究院（BAAI）",
+      "source_url": "https://huggingface.co/datasets/BAAI/HEIR-Dataset",
+      "download_url": "https://huggingface.co/datasets/BAAI/HEIR-Dataset",
+      "platform": "mobile",
+      "source_type": "real",
+      "robots": [
+        "Galaxea R1 Lite"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "移动操作",
+        "家庭服务",
+        "厨房协作",
+        "办公助理",
+        "人机交互"
+      ],
+      "scale": {
+        "episodes": 1838,
+        "hours": 38.56,
+        "size_tb": 0.3
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "MIT",
+      "license_url": "https://opensource.org/license/mit",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-12",
+      "last_updated": "2026-12-10",
+      "summary": "Galaxea R1 Lite 移动双臂机器人 300 场人机协作示教，含人眼视角与 1,838 段任务。",
+      "notes": "300 个会话、1,838 段请求级 episode、6,415 个子任务；三轮底盘移动双臂机器人，30 Hz、26 维状态与 14 维动作；每会话 6 路 H.264 视频（人眼对齐视频 2 路、机器人顶视 2 路、腕部 2 路）；17 名参与者，1,820 段成功、6 段部分、12 段失败；仅提供关节状态，无相机标定文件与末端位姿。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.image_top_left",
+          "observation.images.image_top_right",
+          "observation.images.image_wrist_left",
+          "observation.images.image_wrist_right",
+          "human/human_aligned.clean.mp4",
+          "human/gaze_xy.npy",
+          "observation.state",
+          "action",
+          "annotation.json"
+        ],
+        "fps": 30,
+        "resolution": "1280x720（顶视）/ 640x360（腕部）/ 1600x1200（人视角）",
+        "video_codec": "h264"
+      },
+      "tree": "HEIR-Dataset/\n├─ manifest/\n│  ├─ sessions_manifest.csv\n│  ├─ sessions_manifest.jsonl\n│  ├─ episodes_manifest.jsonl\n│  └─ by_domain.json\n├─ labels/\n│  ├─ HEIR_S0001.json\n│  └─ ...（共 300 个）\n└─ sessions/\n   ├─ HEIR_S0001/\n   │  ├─ annotation.json\n   │  ├─ human/（2 路对齐视频、gaze_xy.npy 等 5 个文件）\n   │  └─ robot/（data/、meta/、videos/）\n   └─ ...（共 300 个会话）",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "provided",
+        "success": "provided"
+      },
+      "sensors": {
+        "cameras": 6,
+        "views": [
+          "third_person",
+          "wrist",
+          "ego"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "ego-atlas",
+      "name": "EgoAtlas",
+      "org": "FPV Labs",
+      "source_url": "https://huggingface.co/datasets/fpvlabs/ego-atlas",
+      "download_url": "https://huggingface.co/datasets/fpvlabs/ego-atlas",
+      "platform": "multi",
+      "source_type": "human",
+      "modalities": [
+        "rgb"
+      ],
+      "task_types": [
+        "第一视角视频",
+        "真实工作场景",
+        "技能学习",
+        "工业与服务业"
+      ],
+      "scale": {
+        "episodes": 23245,
+        "hours": 1000,
+        "size_tb": 15.6
+      },
+      "data_format": "MCAP",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-12",
+      "last_updated": "2026-12-11",
+      "summary": "FPV Labs 的 1,000 小时真实工作第一视角双目视频，覆盖 118 个现场与 21 个行业。",
+      "notes": "23,245 段 MCAP，每段 30 s–30 min；118 个作业现场、22 座城市、6 个国家、21 个行业、349 项任务；4 种头显共 129 台，IMU 200 Hz–1 kHz；双目已校正为针孔模型，可计算度量深度，但仓库不另发深度图；六目机型 284 小时；3D 手部跟踪需另行申请；门控人工审批。",
+      "format_detail": {
+        "container": "MCAP + Parquet",
+        "fields": [
+          "/top-left-camera/image-raw",
+          "/top-right-camera/image-raw",
+          "/ego/imu",
+          "episodes/<id>.mcap",
+          "metadata.parquet"
+        ],
+        "fps": 30,
+        "resolution": "1920x1080",
+        "video_codec": "hevc"
+      },
+      "tree": "EgoAtlas/\n├─ data/\n│  ├─ 00/\n│  ├─ 01/\n│  └─ ...（共 256 个分片目录，每目录含若干 .mcap）\n├─ metadata.parquet\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "provided",
+        "extrinsics": "provided",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "not_provided",
+        "subtask": "not_provided",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "ego"
+        ],
+        "proprioception": "not_provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "zego",
+      "name": "ZEGO",
+      "org": "Zetta Tech Pte. Ltd.",
+      "source_url": "https://huggingface.co/datasets/zatt-ai/ZEGO",
+      "download_url": "https://huggingface.co/datasets/zatt-ai/ZEGO",
+      "platform": "multi",
+      "source_type": "human",
+      "modalities": [
+        "rgb",
+        "language"
+      ],
+      "task_types": [
+        "第一视角视频",
+        "网络视频筛选",
+        "人类操作",
+        "VLA 预训练"
+      ],
+      "scale": {
+        "episodes": 5117314,
+        "hours": 39400.2
+      },
+      "data_format": "tar.zst + JSON",
+      "license": "ZEGO Dataset License（仅限非商业研究）",
+      "license_url": "https://huggingface.co/datasets/zatt-ai/ZEGO/blob/main/LICENSE",
+      "train_use": "research_only",
+      "commercial_use": "research_only",
+      "redistribution": "restricted",
+      "first_seen": "2026-12-12",
+      "last_updated": "2026-12-02",
+      "summary": "从开放网络视频筛选的 3.94 万小时第一视角操作片段，仅发布剪辑边界与手部标注。",
+      "notes": "Core 共 5,117,314 段、39,400.16 小时，来自 686,914 个源视频；Clean 子集 2,583,138 段、21,018.85 小时；仓库不托管 mp4，仅发布剪辑区间、1 Hz 手部与人脸检测、英文描述；许可为非商业研究；门控自动审批。",
+      "format_detail": {
+        "container": "tar.zst（JSON 元数据）",
+        "fields": [
+          "<clip_id>.meta.json",
+          "<clip_id>.annotation.json",
+          "<clip_id>.hands.json"
+        ],
+        "resolution": "1920x1080（最低）"
+      },
+      "tree": "ZEGO/\n├─ data/\n│  ├─ 0001.tar.zst\n│  ├─ 0002.tar.zst\n│  └─ ...（共 46 个分片，每个含 JSON 三元组）\n├─ example/\n│  ├─ ytb_6Il3o8hTzR4_seg024.meta.json\n│  ├─ ytb_6Il3o8hTzR4_seg024.annotation.json\n│  └─ ...（示例 JSON 三元组）\n├─ assets/\n│  └─ zego_strip_1_dark.gif 等 3 个\n├─ LICENSE\n├─ README.md\n├─ README_zh.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 1,
+        "views": [
+          "ego",
+          "overhead"
+        ],
+        "proprioception": "not_provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "form-hoi",
+      "name": "FORM-HOI",
+      "org": "NVIDIA",
+      "source_url": "https://huggingface.co/datasets/nvidia/form-hoi",
+      "download_url": "https://huggingface.co/datasets/nvidia/form-hoi",
+      "platform": "multi",
+      "source_type": "human",
+      "modalities": [
+        "rgb",
+        "depth",
+        "joint_state"
+      ],
+      "task_types": [
+        "人物交互",
+        "抓取与放置",
+        "4D 重建",
+        "策略预训练"
+      ],
+      "scale": {
+        "episodes": 4135,
+        "hours": 29.144,
+        "size_tb": 4.5
+      },
+      "data_format": "MP4 + HDF5 + NPZ",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-12",
+      "last_updated": "2026-12-11",
+      "summary": "NVIDIA 四视角 RGB-D 人物交互数据，4,135 段 29.1 小时，含人体与物体 6DoF 轨迹。",
+      "notes": "4 路标定视角 RGB 1536x1152 H.264 与深度 768x576 HDF5，附人体掩码、物体掩码、SOMA/MHR 人体姿态、物体 6DoF 位姿与米制网格；提供 edex 内外参；22 人与 61 个物体，约 4.504 TB；卡片标注仍在开发中。",
+      "format_detail": {
+        "container": "MP4 + HDF5 + NPZ",
+        "fields": [
+          "rgb/<view>.mp4",
+          "depth/<view>.hdf5",
+          "human_mask/<view>.hdf5",
+          "object_mask/<view>.hdf5",
+          "soma_params.npz",
+          "mhr_params_mv.pt",
+          "poses.npy",
+          "output_aligned.glb",
+          "ground_plane.json",
+          "edex/<camera>.json"
+        ],
+        "resolution": "1536x1152（RGB）/ 768x576（深度）",
+        "video_codec": "h264"
+      },
+      "tree": "FORM-HOI/\n├─ data/\n│  ├─ 2026-02-20_17-04-41_blue_trash_can_drag_003.tar\n│  ├─ 2026-02-20_17-23-03_blue_trash_can_drag_004.tar\n│  └─ ...（每段一个 tar 包）\n├─ manifest/\n│  ├─ archives.parquet\n│  ├─ files.parquet\n│  └─ release.json\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "provided",
+        "extrinsics": "provided",
+        "depth": "provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "unknown",
+        "subtask": "unknown",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 4,
+        "views": [
+          "third_person"
+        ],
+        "proprioception": "not_provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "cjet-ego",
+      "name": "CJET EGO Dataset",
+      "org": "宁波春鉴电子科技有限公司（ChunJian Tech）",
+      "source_url": "https://huggingface.co/datasets/ChunJianTech/DATASETS",
+      "download_url": "https://huggingface.co/datasets/ChunJianTech/DATASETS",
+      "platform": "multi",
+      "source_type": "human",
+      "modalities": [
+        "rgb",
+        "audio"
+      ],
+      "task_types": [
+        "第一视角视频",
+        "多行业作业",
+        "具身智能预训练"
+      ],
+      "scale": {
+        "hours": 1000
+      },
+      "data_format": "MP4 + CSV + YAML",
+      "license": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "train_use": "research_only",
+      "commercial_use": "research_only",
+      "redistribution": "restricted",
+      "first_seen": "2026-12-12",
+      "last_updated": "2026-12-11",
+      "summary": "春鉴科技开源的 1,000 小时第一视角视频，覆盖农业、餐饮、工业、物流等 11 类场景。",
+      "notes": "11 个一级场景目录，每个会话含 part0001 双目 MP4、逐帧 PTS、IMU CSV、音频 WAV、seg.json 与相机/IMU 标定 YAML；卡片未给出帧率与分辨率；门控需人工审批，约 2–3 个工作日；仅限非商业使用。",
+      "format_detail": {
+        "container": "MP4 + CSV + YAML",
+        "fields": [
+          "*_camera_left_part0001.mp4",
+          "*_camera_right_part0001.mp4",
+          "*_imu_part0001.csv",
+          "*_audio_part0001.wav",
+          "*_pts.csv",
+          "*_seg.json",
+          "*_calibration_camera.yaml",
+          "*_calibration_imu.yaml",
+          "meta_*.json"
+        ]
+      },
+      "tree": "CJET_EGO_DATASET/\n├─ Agriculture/\n│  ├─ Horticulture & Flowers/\n│  ├─ Landscaping/\n│  ├─ Orchard/\n│  ├─ Produce Weighing & Bagging/\n│  └─ Seed_Bean Grading/\n├─ Home/\n│  ├─ Residential Bathroom/\n│  ├─ Residential Bedroom/\n│  ├─ Residential Kitchen/\n│  └─ Vegetable_Garden/\n├─ Industry/\n│  ├─ Kitting Production Line Replenishment_Kitting/\n│  ├─ Scrap_Recyclable Material Sorting/\n│  ├─ Tool Room/\n│  └─ Workshop/\n├─ Catering/\n├─ Education/\n├─ Health & Wellness/\n├─ Hotel/\n├─ Logistics/\n├─ Office/\n├─ Retail/\n├─ Others/\n├─ Sample data for the left eye.mp4\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "provided",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "unknown",
+        "subtask": "unknown",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "ego"
+        ],
+        "proprioception": "not_provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "pbench-real",
+      "name": "PBench-Real",
+      "org": "PrototypeBench 团队",
+      "source_url": "https://huggingface.co/datasets/PBench/PBench-Real",
+      "download_url": "https://huggingface.co/datasets/PBench/PBench-Real",
+      "platform": "single_arm",
+      "source_type": "real",
+      "robots": [
+        "SO-101"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "桌面操作",
+        "语言条件操作",
+        "抓取与放置",
+        "VLA 评测"
+      ],
+      "scale": {
+        "episodes": 1326,
+        "hours": 6.51
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-12",
+      "last_updated": "2026-12-08",
+      "summary": "SO-101 真机桌面操作数据，4 类场景 48 项任务共 1,326 段，与仿真版一一对应。",
+      "notes": "4 个场景族共 1,326 段、703,291 帧、48 项语言任务、3 路相机；关节值为归一化 [-100,100]，eef_state 为 robot_base 系 TCP 位姿；无深度与相机标定文件；与 PBench-Sim 逐条对应。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.left_rear",
+          "observation.images.right_rear",
+          "observation.images.wrist",
+          "observation.state",
+          "action",
+          "observation.eef_state",
+          "eef_action",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "640x480",
+        "video_codec": "h264"
+      },
+      "tree": "PBench-Real/\n├─ desk01/\n│  ├─ data/chunk-000/\n│  ├─ meta/（info.json、episodes.jsonl、tasks.jsonl）\n│  └─ videos/chunk-000/\n│     ├─ observation.images.left_rear/\n│     ├─ observation.images.right_rear/\n│     └─ observation.images.wrist/\n├─ microwave/\n├─ tic_tac_toe/\n├─ toaster/\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "unknown",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "pbench-sim",
+      "name": "PBench-Sim",
+      "org": "PrototypeBench 团队",
+      "source_url": "https://huggingface.co/datasets/PBench/PBench-Sim",
+      "download_url": "https://huggingface.co/datasets/PBench/PBench-Sim",
+      "platform": "single_arm",
+      "source_type": "sim",
+      "robots": [
+        "SO-101（MuJoCo 仿真）"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "桌面操作",
+        "语言条件操作",
+        "抓取与放置",
+        "VLA 评测"
+      ],
+      "scale": {
+        "episodes": 1326,
+        "hours": 6.54
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-12",
+      "last_updated": "2026-12-08",
+      "summary": "SO-101 的 MuJoCo 数字孪生桌面操作数据，1,326 段 48 项任务，与真机版配对。",
+      "notes": "MuJoCo 3.5.0 数字孪生，1 ms 物理步长、30 Hz 控制；与 PBench-Real 同场景、同 1,326 段、同 48 项任务；关节与夹爪用弧度，Euler 角按 episode 展开；无深度与标定文件。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.left_rear",
+          "observation.images.right_rear",
+          "observation.images.wrist",
+          "observation.state",
+          "action",
+          "observation.eef_state",
+          "eef_action",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "640x480",
+        "video_codec": "h264"
+      },
+      "tree": "PBench-Sim/\n├─ desk01/\n│  ├─ data/chunk-000/\n│  ├─ meta/（info.json、episodes.jsonl、tasks.jsonl）\n│  └─ videos/chunk-000/\n│     ├─ observation.images.left_rear/\n│     ├─ observation.images.right_rear/\n│     └─ observation.images.wrist/\n├─ microwave/\n├─ tic_tac_toe/\n├─ toaster/\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "unknown",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "tron2-manipulation",
+      "name": "TRON 2 Manipulation Dataset",
+      "org": "LimX Dynamics（逐际动力）",
+      "source_url": "https://huggingface.co/collections/limxdynamics/tron-2-6aec3c3c438b8efca8e1fb83",
+      "download_url": "https://huggingface.co/collections/limxdynamics/tron-2-6aec3c3c438b8efca8e1fb83",
+      "platform": "humanoid",
+      "source_type": "real",
+      "robots": [
+        "LimX TRON 2"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "双臂操作",
+        "移动操作",
+        "桌面整理",
+        "衣物折叠",
+        "水果分拣"
+      ],
+      "scale": {
+        "episodes": 13050,
+        "hours": 93.1,
+        "size_tb": 0.3
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-12",
+      "last_updated": "2026-12-02",
+      "summary": "LimX TRON 2 真机遥操作数据，6 项任务共 13,050 段、93.1 小时，含头部与双腕视角。",
+      "notes": "6 个任务仓库合计 13,050 段、93.1 小时、约 285 GB；candy 5,156 段、clothes 4,511 段、desktop-clean 1,645 段、sort-fruits 958 段、banana 497 段、chassis 283 段；clothes 第 3564–4510 段缺末端位姿；3 路 480x640 30 fps H.264；CC BY 4.0 可商用。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.cam_high",
+          "observation.images.cam_left_wrist",
+          "observation.images.cam_right_wrist",
+          "observation.state",
+          "action",
+          "observation.ee_pose_left",
+          "observation.ee_pose_right"
+        ],
+        "fps": 30,
+        "resolution": "640x480",
+        "video_codec": "h264"
+      },
+      "tree": "TRON 2/\n├─ tron2-candy/\n│  ├─ data/chunk-000/\n│  ├─ meta/（info.json、episodes.jsonl、tasks.jsonl）\n│  └─ videos/chunk-000/（cam_high、cam_left_wrist、cam_right_wrist）\n├─ tron2-clothes/\n├─ tron2-desktop-clean/\n├─ tron2-sort-fruits/\n├─ tron2-chassis/\n└─ tron2-banana/",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "propri-mem",
+      "name": "ProPriMem (POMDP-Bench)",
+      "org": "上海交通大学 MINT 实验室",
+      "source_url": "https://huggingface.co/datasets/MINT-SJTU/ProPriMem",
+      "download_url": "https://huggingface.co/datasets/MINT-SJTU/ProPriMem",
+      "platform": "dual_arm",
+      "source_type": "hybrid",
+      "robots": [
+        "EvoMind-PiperX"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "进度估计",
+        "长期操作",
+        "计数与顺序",
+        "错误恢复"
+      ],
+      "scale": {
+        "episodes": 2209
+      },
+      "data_format": "LeRobot v3.0 + MP4 + JSON",
+      "license": "CC BY 4.0（24 个公开子集沿用原许可）",
+      "license_url": "https://huggingface.co/datasets/MINT-SJTU/ProPriMem/blob/main/LICENSE",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-12",
+      "last_updated": "2026-12-10",
+      "summary": "双臂真机与公开基准混合的 53 项任务进度估计数据，2,209 段轨迹、211 万步。",
+      "notes": "29 项自采真机双臂任务（EvoMind-PiperX，1,009 段，LeRobot v3.0，14 维关节动作）与 24 项公开基准任务（1,200 段）混合；2.11M 时间步；3 路 1280x720 视频，含阶段边界标注；公开子集沿用各自原许可，引用需回溯 metadata.json。",
+      "format_detail": {
+        "container": "Parquet + MP4 + JSON",
+        "fields": [
+          "action",
+          "observation.state",
+          "videos/main_view",
+          "videos/left_view",
+          "videos/right_view",
+          "annotations/episode_*.annotations.json",
+          "manifest.json",
+          "metadata.jsonl"
+        ],
+        "fps": 30,
+        "resolution": "1280x720"
+      },
+      "tree": "ProPriMem/\n├─ Count/\n│  ├─ 01-press_buttons_by_number/\n│  │  ├─ annotations/\n│  │  └─ videos/（main_view、left_view、right_view）\n│  └─ ...（共 15 项任务）\n├─ State/\n├─ Order/\n├─ Recover/\n├─ Order_Failure/\n├─ State_Failure/\n├─ assets/\n├─ manifest.json\n├─ LICENSE\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "provided",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
     {
       "id": "dexengine",
       "name": "DexEngine",
