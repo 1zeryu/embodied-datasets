@@ -1,10 +1,396 @@
 {
   "meta": {
     "schema_version": 1,
-    "updated_at": "2026-12-13",
-    "count": 77
+    "updated_at": "2026-12-14",
+    "count": 82
   },
   "datasets": [
+    {
+      "id": "xr-zero-g1-preview",
+      "name": "XRZero-G1 Data Preview 100h",
+      "org": "X Square Robot",
+      "source_url": "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h",
+      "download_url": "https://huggingface.co/datasets/x-square-robot/XRZero-G1-Data-Preview-100h",
+      "platform": "multi",
+      "source_type": "human",
+      "modalities": [
+        "rgb",
+        "action",
+        "language",
+        "tactile"
+      ],
+      "task_types": [
+        "双臂操作",
+        "移动操作",
+        "触觉操作",
+        "物体整理",
+        "插拔装配"
+      ],
+      "scale": {
+        "episodes": 4871,
+        "hours": 100.0
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-14",
+      "last_updated": "2026-12-13",
+      "summary": "X Square Robot 无机器人本体采集的 4,871 段人体示教，100 小时含头手视频与触觉。",
+      "notes": "无机器人本体，由手持视惯性设备记录头部与双腕视频、双手位姿和夹爪开合；三个子集分别为双臂 3,201 段 82.07 小时、移动操作 729 段 5.39 小时、触觉 941 段 12.54 小时，共 492 条英文指令；30 Hz，头视角 800x650、腕视角 800x708；手部位姿即手持夹爪位姿；为完整集合的 100 小时预览；无深度与相机内外参文件。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.head",
+          "observation.images.left_wrist",
+          "observation.images.right_wrist",
+          "observation.state",
+          "action",
+          "observation.xrzero.hands_world",
+          "observation.xrzero.head_world",
+          "observation.xrzero.base",
+          "observation.xrzero.lift",
+          "observation.xrzero.raw_gripper",
+          "observation.tactile.left",
+          "observation.tactile.right",
+          "observation.tactile.valid",
+          "observation.tactile.sample_age_ms",
+          "timestamp",
+          "frame_index",
+          "episode_index",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "800x650（头）/ 800x708（腕）",
+        "video_codec": "h264"
+      },
+      "tree": "XRZero-G1-Data-Preview-100h/\n├─ bimanual/\n│  ├─ data/\n│  │  └─ chunk-000/\n│  ├─ meta/\n│  │  └─ episodes/\n│  └─ videos/\n│     ├─ observation.images.head/\n│     ├─ observation.images.left_wrist/\n│     └─ observation.images.right_wrist/\n├─ mobile-manipulation/\n│  └─ ...\n├─ tactile/\n│  └─ ...\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "ego",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "provided"
+      }
+    },
+    {
+      "id": "baai-vtla",
+      "name": "Vision-Tactile-Language-Action Dataset (VTLA)",
+      "org": "BUPT Deeptouch Lab / BAAI",
+      "source_url": "https://huggingface.co/datasets/BAAI/VTLA_DATASET",
+      "download_url": "https://huggingface.co/datasets/BAAI/VTLA_DATASET",
+      "platform": "dual_arm",
+      "source_type": "real",
+      "robots": [
+        "天机 Syndexy"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language",
+        "tactile"
+      ],
+      "task_types": [
+        "板卡装配",
+        "插销入孔",
+        "双臂操作",
+        "视触觉操作"
+      ],
+      "scale": {
+        "episodes": 434
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-14",
+      "last_updated": "2026-12-07",
+      "summary": "北邮与 BAAI 的天机双臂视触觉示教，434 段板卡装配与插销入孔，30 fps。",
+      "notes": "首批抽样发布；板卡装配 86 段、插销入孔 348 段；状态 56 维含双臂关节、笛卡尔位姿、力矩、外力与夹爪，动作 16 维；相机含头、胸、左右及两路视触觉，848x480 与 800x600；任务描述在 meta/tasks.jsonl；卡片称部分子集含 camera/ 逐帧相机参数，但实际文件树未见该目录，标定按 not_provided 记录。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.state",
+          "action",
+          "observation.images.headDepthCamera",
+          "observation.images.chestDepthCamera",
+          "observation.images.leftCamera",
+          "observation.images.rightCamera",
+          "observation.images.rightTactileCamera1",
+          "observation.images.rightTactileCamera2",
+          "observation.images.leftTactileCamera1",
+          "observation.images.leftTactileCamera2",
+          "timestamp",
+          "frame_index",
+          "episode_index",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "848x480（环境）/ 800x600（视触觉）",
+        "video_codec": "h264"
+      },
+      "tree": "VTLA_DATASET/\n├─ syndexy_Deeptouch_DualArm_assemble_board_card_000005/\n│  ├─ data/chunk-000/\n│  ├─ meta/\n│  └─ videos/chunk-000/\n│     ├─ observation.images.chestDepthCamera/\n│     ├─ observation.images.headDepthCamera/\n│     ├─ observation.images.leftCamera/\n│     ├─ observation.images.rightCamera/\n│     ├─ observation.images.rightTactileCamera1/\n│     └─ observation.images.rightTactileCamera2/\n├─ syndexy_Deeptouch_DualArm_insert_peg_in_hole_000006/\n│  └─ ...\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "not_provided",
+        "extrinsics": "not_provided",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "unknown",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 6,
+        "views": [
+          "ego",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "provided"
+      }
+    },
+    {
+      "id": "wetop-bench",
+      "name": "WET-OP Bench Training Dataset",
+      "org": "InternRobotics",
+      "source_url": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train",
+      "download_url": "https://huggingface.co/datasets/InternRobotics/WETOP-Bench-Train",
+      "platform": "dual_arm",
+      "source_type": "sim",
+      "robots": [
+        "Lift2"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "液体倾倒",
+        "试管操作",
+        "称量",
+        "滴定实验",
+        "仪器操作"
+      ],
+      "scale": {
+        "episodes": 7000
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "MIT",
+      "license_url": "https://opensource.org/licenses/MIT",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-14",
+      "last_updated": "2026-11-20",
+      "summary": "Lift2 仿真的 14 项化学实验任务，7,000 段示教，每任务 500 段，含四路 RGB。",
+      "notes": "14 个任务目录各自是独立 LeRobot v2.1 数据集；15 fps、640x480；四路视角为 top、left、right、overlook；状态含 12 维关节、4 维夹爪、14 维末端位姿与 3 维底盘；WETOP-Bench-Validation 仅一个 task-01 初始化示例，不是完整评测集；不附带仿真器 SDK。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "state.joints",
+          "action.joints",
+          "action.joints_delta",
+          "state.gripper",
+          "action.gripper",
+          "state.ee_pose",
+          "action.ee_pose",
+          "action.ee_pose_delta",
+          "state.base",
+          "action.base",
+          "action.base_delta",
+          "video.top_camera_view",
+          "video.left_camera_view",
+          "video.right_camera_view",
+          "video.overlook_camera_view",
+          "timestamp",
+          "frame_index",
+          "episode_index",
+          "task_index"
+        ],
+        "fps": 15,
+        "resolution": "640x480",
+        "video_codec": "av1"
+      },
+      "tree": "WETOP-Bench-Train/\n├─ task_01_pour_flask_to_cylinder/\n│  ├─ data/chunk-000/\n│  ├─ meta/\n│  └─ videos/chunk-000/\n│     ├─ video.left_camera_view/\n│     ├─ video.overlook_camera_view/\n│     ├─ video.right_camera_view/\n│     └─ video.top_camera_view/\n├─ task_02_pour_liquid_and_stir/\n│  └─ ...\n├─ task_03_magnetic_beaker_stirrer/\n│  └─ ...\n├─ ...（task_04 - task_14）\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "unknown",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 4,
+        "views": [
+          "third_person",
+          "overhead"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "franka-b-arm-random",
+      "name": "Franka FR3 B-arm Random-Placement Pick and Place",
+      "org": "franka-robotics-lab",
+      "source_url": "https://huggingface.co/datasets/franka-robotics-lab/b_arm_random_v2",
+      "download_url": "https://huggingface.co/datasets/franka-robotics-lab/b_arm_random_v2",
+      "platform": "single_arm",
+      "source_type": "real",
+      "robots": [
+        "Franka FR3"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "抓取放置",
+        "桌面操作"
+      ],
+      "scale": {
+        "episodes": 80
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "unknown",
+      "train_use": "unknown",
+      "commercial_use": "unknown",
+      "redistribution": "unknown",
+      "first_seen": "2026-12-14",
+      "last_updated": "2026-12-11",
+      "summary": "GELLO 遥操作的 Franka FR3 抓放示教，80 段含桌面与腕部双视角，30 fps。",
+      "notes": "72 段训练、8 段验证，每个纸盒位置 9 段训练加 1 段验证；圆柱起点 4 个区域、纸盒 8 个位置，C1/C4 与 B01/B08 的组合留作真机测试；D455 俯视桌面、D435 腕部，640x480 H.264、30 fps；状态为 7 维关节角与夹爪开度；根目录为完整 80 段数据集，train/ 与 val/ 为独立子集；仓库未声明许可证。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.d455",
+          "observation.images.d435",
+          "observation.state",
+          "action",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "640x480",
+        "video_codec": "h264"
+      },
+      "tree": "b_arm_random_v2/\n├─ data/chunk-000/\n├─ meta/\n│  ├─ episodes/chunk-000/\n│  └─ info.json\n├─ train/\n│  ├─ data/chunk-000/\n│  ├─ meta/\n│  └─ videos/\n│     ├─ observation.images.d435/\n│     └─ observation.images.d455/\n├─ val/\n│  └─ ...\n├─ videos/\n│  ├─ observation.images.d435/\n│  └─ observation.images.d455/\n├─ episodes.csv\n├─ raw_bag_qc.md\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "egocentric-10k-robot",
+      "name": "Egocentric-10K Robot",
+      "org": "Arete Robotics",
+      "source_url": "https://huggingface.co/collections/arete-robotics/egocentric-10k-robot-6b19c2b4738d0eec5cc975c0",
+      "download_url": "https://huggingface.co/datasets/arete-robotics/egocentric-10k-robot-so101",
+      "platform": "dual_arm",
+      "source_type": "human",
+      "robots": [
+        "SO-101",
+        "UR5",
+        "Franka Panda"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "工厂作业",
+        "第一视角视频",
+        "动作重定向",
+        "双臂操作"
+      ],
+      "scale": {
+        "episodes": 1807
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "CC BY-NC 4.0（标注）/ Apache 2.0（视频）",
+      "license_url": "https://huggingface.co/datasets/arete-robotics/egocentric-10k-robot-so101/blob/main/LICENSE.md",
+      "train_use": "research_only",
+      "commercial_use": "research_only",
+      "redistribution": "restricted",
+      "first_seen": "2026-12-14",
+      "last_updated": "2026-12-09",
+      "summary": "Egocentric-10K 工厂人手轨迹重定向到 SO-101、UR5e 与 Franka，1,807 段。",
+      "notes": "人类第一视角工厂视频，无机器人实际执行；每只手经 MuJoCo 逆运动学驱动一条机械臂，夹爪跟随拇指与食指开合；SO-101、UR5e、Franka 三个仓库内容一致，仅目标本体不同，共 1,807 段、325,748 帧、85 家工厂；ego 视频 640x360、15 fps、AV1；标注与轨迹为 CC BY-NC 4.0，视频为 Apache 2.0，商用需联系作者；仓库为自动门控，需登录申请。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.ego"
+        ],
+        "fps": 15,
+        "resolution": "640x360",
+        "video_codec": "av1"
+      },
+      "tree": "egocentric-10k-robot-so101/\n├─ data/chunk-000/\n├─ meta/\n│  ├─ episodes/chunk-000/\n│  ├─ benchmark.json\n│  ├─ captions.json\n│  ├─ info.json\n│  ├─ quality.json\n│  ├─ robot.json\n│  ├─ sources.json\n│  ├─ splits.json\n│  ├─ stats.json\n│  └─ tasks.parquet\n├─ videos/observation.images.ego/\n│  └─ chunk-000/\n├─ LICENSE.md\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "unknown",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 1,
+        "views": [
+          "ego"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
     {
       "id": "vla-arena-l0-l",
       "name": "VLA-Arena Dataset (L0 - Large)",
@@ -2350,10 +2736,10 @@
     },
     {
       "id": "karigar-100",
-      "name": "Karigar-100",
+      "name": "EgoAtlas-100h",
       "org": "FPV Labs",
-      "source_url": "https://huggingface.co/datasets/fpvlabs/karigar-100",
-      "download_url": "https://huggingface.co/datasets/fpvlabs/karigar-100",
+      "source_url": "https://huggingface.co/datasets/fpvlabs/ego-atlas-100",
+      "download_url": "https://huggingface.co/datasets/fpvlabs/ego-atlas-100",
       "platform": "multi",
       "source_type": "human",
       "modalities": [
@@ -2367,19 +2753,18 @@
       ],
       "scale": {
         "episodes": 1921,
-        "hours": 102.6,
-        "size_tb": 2.3
+        "hours": 100.0
       },
       "data_format": "MCAP",
-      "license": "CC BY-NC 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "train_use": "research_only",
-      "commercial_use": "research_only",
-      "redistribution": "restricted",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
       "first_seen": "2026-11-21",
-      "last_updated": "2026-11-21",
-      "summary": "20 个真实工作场所的 102.6 小时第一视角技能视频，覆盖 90 种工种。",
-      "notes": "1,921 段 MCAP，来自 20 台双目与 30 台六目头戴设备，均带 IMU；覆盖 10 个行业、146 个场景，83.3% 时长被评为高难度精细手工作业；仅提供行业、场景、工种、设备与难度等片段级标签，无手部姿态、动作与语言指令；门控需人工审批，禁止商业使用。",
+      "last_updated": "2026-12-11",
+      "summary": "109 个采集点的 100 小时第一视角多相机视频，覆盖 21 个行业与 6 个国家。",
+      "notes": "原 Karigar-100 仓库已重定向至 fpvlabs/ego-atlas-100；100 小时、109 个采集点、21 个行业、6 个国家，含 6-DoF 头部位姿与 IMU；许可改为 CC BY 4.0，允许商用；门控需人工审批，完整卡片与文件树无法核验；片段数沿用旧版 1,921，新卡片规模区间为 1K–10K。",
       "format_detail": {
         "container": "MCAP",
         "fields": [
@@ -2387,7 +2772,7 @@
           "manifest.csv"
         ]
       },
-      "tree": "Karigar-100/\n├─ episodes/\n│  ├─ FPV-2C-001/\n│  │  ├─ 05da2811-...mcap\n│  │  ├─ 0bc36a7f-...mcap\n│  │  └─ ...（每段一个 MCAP）\n│  ├─ FPV-2C-002/\n│  └─ ...（共 50 个设备目录）\n├─ manifest.csv\n├─ download.py\n├─ README.md\n└─ .gitattributes",
+      "tree": "ego-atlas-100/\n├─ episodes/\n│  ├─ FPV-2C-001/\n│  │  ├─ 05da2811-...mcap\n│  │  ├─ 0bc36a7f-...mcap\n│  │  └─ ...（每段一个 MCAP）\n│  ├─ FPV-2C-002/\n│  └─ ...（共 50 个设备目录）\n├─ manifest.csv\n├─ download.py\n├─ README.md\n└─ .gitattributes",
       "calibration": {
         "intrinsics": "unknown",
         "extrinsics": "unknown",

@@ -1,9 +1,61 @@
 {
   "meta": {
-    "updated_at": "2026-12-13",
-    "entries": 14
+    "updated_at": "2026-12-14",
+    "entries": 15
   },
   "entries": [
+    {
+      "date": "2026-12-14",
+      "added": [
+        {
+          "id": "xr-zero-g1-preview",
+          "name": "XRZero-G1 Data Preview 100h",
+          "summary": "X Square Robot 无机器人本体采集的 4,871 段人体示教，100 小时含头手视频与触觉。"
+        },
+        {
+          "id": "baai-vtla",
+          "name": "Vision-Tactile-Language-Action Dataset (VTLA)",
+          "summary": "北邮与 BAAI 的天机双臂视触觉示教，434 段板卡装配与插销入孔，30 fps。"
+        },
+        {
+          "id": "wetop-bench",
+          "name": "WET-OP Bench Training Dataset",
+          "summary": "Lift2 仿真的 14 项化学实验任务，7,000 段示教，每任务 500 段，含四路 RGB。"
+        },
+        {
+          "id": "franka-b-arm-random",
+          "name": "Franka FR3 B-arm Random-Placement Pick and Place",
+          "summary": "GELLO 遥操作的 Franka FR3 抓放示教，80 段含桌面与腕部双视角，30 fps。"
+        },
+        {
+          "id": "egocentric-10k-robot",
+          "name": "Egocentric-10K Robot",
+          "summary": "Egocentric-10K 工厂人手轨迹重定向到 SO-101、UR5e 与 Franka，1,807 段。"
+        }
+      ],
+      "updated": [
+        {
+          "id": "karigar-100",
+          "name": "EgoAtlas-100h",
+          "fields": [
+            "name",
+            "source_url",
+            "download_url",
+            "scale",
+            "license",
+            "license_url",
+            "train_use",
+            "commercial_use",
+            "redistribution",
+            "last_updated",
+            "summary",
+            "notes"
+          ]
+        }
+      ],
+      "total": 82,
+      "note": "跳过 Sinemu/VLA-ABC（门控，规模与元数据不可核验）、ActTrace 的 LeRobot 副本（主仓库门控，副本属格式转换）、OpenRSI-Real2Sim（23 项上游数据集拼装的评测集）、Hoogdle 多智能体 VLA 基准（无规模与格式说明）、Tomorrow Robotics G1 倒奶（59 段单场景试点）、Tommoro fivefinger EgoVLA（公开数据格式转换）、RebelDot FR3、ucas260901/VLABench 与 DenisovEgor ECM2027（既有数据再打包）、EmbodiedCity/WAP（图像生成对，无轨迹）、BAAI/AmbiguousWorld（代码包）、XRZero-G0（门控不可读）以及 Unitree G1_WBT_SMPL_Inspire 单任务系列。XRZero-G1 此前按商业预览跳过，复核为 Apache-2.0、4,871 段 / 100 小时且含触觉，本次收录。复查 48 条 calibration 含 unknown 的记录：CJET 的标定 YAML 仍在但仓库已转人工门控返回 401；xphi-stereo-egocentric 与 hubego-100k 同样 401；loco-manipulation-data 的 depth 已标 provided；FineART 文件树请求超时；其余未见新的标定或深度文件。另将 karigar-100 更新为官方重定向后的 EgoAtlas-100h。"
+    },
     {
       "date": "2026-12-13",
       "added": [
