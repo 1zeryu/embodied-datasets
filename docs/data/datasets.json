@@ -1,8 +1,8 @@
 {
   "meta": {
     "schema_version": 1,
-    "updated_at": "2026-12-14",
-    "count": 82
+    "updated_at": "2026-12-16",
+    "count": 86
   },
   "datasets": [
     {
@@ -5777,6 +5777,310 @@
         "cameras": 5,
         "views": [
           "third_person"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "egosteer-realworld",
+      "name": "EgoSteer Real-World Bimanual Teleoperation Dataset",
+      "org": "EgoSteer",
+      "source_url": "https://huggingface.co/datasets/EgoSteer/EgoSteer-RealWorld",
+      "download_url": "https://huggingface.co/datasets/EgoSteer/EgoSteer-RealWorld",
+      "platform": "dual_arm",
+      "source_type": "real",
+      "robots": [
+        "RealMan RM75-6F（双臂）",
+        "Ruiyan RY-H2（灵巧手）"
+      ],
+      "modalities": [
+        "rgb",
+        "depth",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "抓取",
+        "放置",
+        "双臂协同",
+        "非抓取操作",
+        "物体重定向",
+        "接触丰富操作"
+      ],
+      "scale": {
+        "episodes": 54454,
+        "hours": 192.1,
+        "size_tb": 3.2
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-16",
+      "last_updated": "2026-12-05",
+      "summary": "RealMan 双臂灵巧手遥操作数据，5.4 万段 192 小时、193 项任务，含头胸 RGB-D。",
+      "notes": "双臂各 7 自由度，配 6 自由度灵巧手；头、胸各一台 RealSense D455，头相机为世界坐标系；状态与动作均为 74 维，含腕部 6D 位姿和指尖位置；深度以无损 HEVC 存储；193 项任务，训练 54,261 段、验证 193 段；论文 arXiv:2607.09701。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.head",
+          "observation.images.chest",
+          "observation.images.head_depth",
+          "observation.images.chest_depth",
+          "observation.state",
+          "action",
+          "observation.camera.head_world2cam",
+          "observation.camera.chest_world2cam",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "640x480",
+        "video_codec": "h264（RGB）/ hevc（深度）"
+      },
+      "tree": "EgoSteer-RealWorld/\n├─ data/\n│  ├─ chunk-000/\n│  │  └─ file-000.parquet\n│  ├─ chunk-001/\n│  └─ ...\n├─ meta/\n│  ├─ episodes/\n│  │  └─ chunk-000/\n│  ├─ info.json\n│  ├─ stats.json\n│  └─ tasks.parquet\n├─ videos/\n│  ├─ observation.images.head/\n│  │  ├─ chunk-000/\n│  │  └─ ...\n│  ├─ observation.images.head_depth/\n│  ├─ observation.images.chest/\n│  └─ observation.images.chest_depth/\n├─ assets/\n└─ README.md",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "provided",
+        "depth": "provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "ego"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "crab-manipulation",
+      "name": "Crab Manipulation Dataset",
+      "org": "armteam",
+      "source_url": "https://huggingface.co/datasets/armteam/crab-manipulation-dataset",
+      "download_url": "https://huggingface.co/datasets/armteam/crab-manipulation-dataset",
+      "platform": "dual_arm",
+      "source_type": "real",
+      "robots": [
+        "SO-101（双臂）"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language",
+        "tactile"
+      ],
+      "task_types": [
+        "抓取",
+        "放置",
+        "双臂协同",
+        "触觉操作",
+        "易碎物体操作"
+      ],
+      "scale": {
+        "episodes": 310,
+        "hours": 1.3
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "first_seen": "2026-12-16",
+      "last_updated": "2026-12-04",
+      "summary": "Crab 移动双臂遥操作示教，310 段含三路 RGB 与双 10×10 触觉，15 Hz。",
+      "notes": "Crab 移动双臂平台，每臂 SO-101 六自由度；27 段成功示教与 7 段失败样例（蛋壳破裂、过度用力），后者用于 RWFM 奖励加权；14 维状态与动作含 12 个手臂关节和 2 个底盘速度；左右各 10×10 触觉力矩阵；论文 HapticVLA（IROS 2026）。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.main_camera",
+          "observation.images.left_arm_camera",
+          "observation.images.right_arm_camera",
+          "observation.state",
+          "action",
+          "observation.tactile_left",
+          "observation.tactile_right",
+          "task_index"
+        ],
+        "fps": 15,
+        "resolution": "640x480",
+        "video_codec": "av1"
+      },
+      "tree": "crab-manipulation-dataset/\n├─ egg_carton_to_tray/\n│  ├─ pick_place_medium_20260226_1638/\n│  │  ├─ data/\n│  │  ├─ meta/\n│  │  ├─ videos/\n│  │  └─ ...\n│  └─ ...\n├─ egg_carton_to_tray_cracked/\n├─ marmalade_jar/\n├─ marmalade_jar_crack/\n├─ waffles/\n├─ waffles_crack/\n├─ .gitattributes\n└─ README.md",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "provided"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "overhead",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "provided"
+      }
+    },
+    {
+      "id": "decisionfacts-so101-surgical",
+      "name": "Physical AI SO101 Surgical Instrument Placement Task",
+      "org": "DecisionFacts",
+      "source_url": "https://huggingface.co/datasets/DecisionFacts/Physical_AI_SO101_Surgical_Instrument_Placement_Task",
+      "download_url": "https://huggingface.co/datasets/DecisionFacts/Physical_AI_SO101_Surgical_Instrument_Placement_Task",
+      "platform": "single_arm",
+      "source_type": "real",
+      "robots": [
+        "SO-101"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "抓取",
+        "放置",
+        "精细操作",
+        "手术器械整理"
+      ],
+      "scale": {
+        "episodes": 202,
+        "hours": 3.3
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "unknown",
+      "train_use": "unknown",
+      "commercial_use": "unknown",
+      "redistribution": "unknown",
+      "first_seen": "2026-12-16",
+      "last_updated": "2026-12-14",
+      "summary": "SO-101 手术器械摆放示教，202 段双视角视频，附 AI 生成的成功与质量标注。",
+      "notes": "前端与俯视两路相机；标注由 Claude 模型级联生成，含 outcome、quality_grade、attempts 与逐帧 phase，官方说明需自行复核；仓库无 README 与许可证文件，仅提供一份数据质量卡 PDF。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.cam_front",
+          "observation.images.cam_top",
+          "observation.state",
+          "action",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "640x480",
+        "video_codec": "av1"
+      },
+      "tree": "Physical_AI_SO101_Surgical_Instrument_Placement_Task/\n├─ annotations/\n│  ├─ episodes.jsonl\n│  ├─ episodes.parquet\n│  ├─ attempts.parquet\n│  ├─ frames.parquet\n│  ├─ failed_episodes.json\n│  ├─ corrected_annotations_Surgical_Instrument_Placement_Task.zip\n│  ├─ SCHEMA.md\n│  └─ README_snippet.md\n├─ data/\n│  └─ chunk-000/\n├─ meta/\n│  ├─ episodes/\n│  ├─ info.json\n│  ├─ stats.json\n│  └─ tasks.parquet\n├─ videos/\n│  ├─ observation.images.cam_front/\n│  └─ observation.images.cam_top/\n├─ data_quality_card_physical_ai_so_101_surgical_instrument_placement_task_v1.0.pdf\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "provided",
+        "success": "provided"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "third_person",
+          "overhead"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      }
+    },
+    {
+      "id": "mimic-ttt-full-clean",
+      "name": "Mimic Tic-Tac-Toe Full Clean v1",
+      "org": "Mimic Robotics",
+      "source_url": "https://huggingface.co/datasets/Mimic-Robotics/mimic_ttt_full_clean_v1",
+      "download_url": "https://huggingface.co/datasets/Mimic-Robotics/mimic_ttt_full_clean_v1",
+      "platform": "dual_arm",
+      "source_type": "real",
+      "robots": [
+        "Mimic follower（Concordia Speed 平台）"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "抓取",
+        "放置",
+        "双臂协同",
+        "井字棋摆放"
+      ],
+      "scale": {
+        "episodes": 1242,
+        "hours": 10.1,
+        "size_tb": 0.1
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "other",
+      "license_url": "https://huggingface.co/datasets/Mimic-Robotics/mimic_ttt_full_clean_v1",
+      "train_use": "unknown",
+      "commercial_use": "unknown",
+      "redistribution": "unknown",
+      "first_seen": "2026-12-16",
+      "last_updated": "2026-12-08",
+      "summary": "双臂井字棋遥操作示教合并集，1,242 段 10.1 小时，四路相机含 720p 俯视。",
+      "notes": "由 Mimic 同组织公开分片合并清洗，剔除 40 段坏帧或空转；状态 15 维、动作 15 维，含底盘速度；18 个任务对应井字棋 9 格的红蓝两色摆放；许可证仅标 other，未附具体条款。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.top",
+          "observation.images.front",
+          "observation.images.left_wrist",
+          "observation.images.right_wrist",
+          "observation.state",
+          "action",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "1280x720（top）/ 640x480（其余）",
+        "video_codec": "av1"
+      },
+      "tree": "mimic_ttt_full_clean_v1/\n├─ data/\n│  └─ chunk-000/\n├─ meta/\n│  ├─ episodes/\n│  ├─ info.json\n│  ├─ stats.json\n│  └─ tasks.parquet\n├─ qa/\n│  ├─ align.json\n│  ├─ bench.json\n│  ├─ build_checks.csv\n│  ├─ contact_blue_360.png\n│  └─ ...\n├─ videos/\n│  ├─ observation.images.top/\n│  ├─ observation.images.front/\n│  ├─ observation.images.left_wrist/\n│  └─ observation.images.right_wrist/\n├─ provenance.csv\n├─ README.md\n└─ .gitattributes",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "not_provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 4,
+        "views": [
+          "overhead",
+          "third_person",
+          "wrist"
         ],
         "proprioception": "provided",
         "tactile": "not_provided"

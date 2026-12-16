@@ -1,9 +1,37 @@
 {
   "meta": {
-    "updated_at": "2026-12-14",
-    "entries": 15
+    "updated_at": "2026-12-16",
+    "entries": 16
   },
   "entries": [
+    {
+      "date": "2026-12-16",
+      "added": [
+        {
+          "id": "egosteer-realworld",
+          "name": "EgoSteer Real-World Bimanual Teleoperation Dataset",
+          "summary": "RealMan 双臂灵巧手遥操作数据，5.4 万段 192 小时、193 项任务，含头胸 RGB-D。"
+        },
+        {
+          "id": "crab-manipulation",
+          "name": "Crab Manipulation Dataset",
+          "summary": "Crab 移动双臂遥操作示教，310 段含三路 RGB 与双 10×10 触觉，15 Hz。"
+        },
+        {
+          "id": "decisionfacts-so101-surgical",
+          "name": "Physical AI SO101 Surgical Instrument Placement Task",
+          "summary": "SO-101 手术器械摆放示教，202 段双视角视频，附 AI 生成的成功与质量标注。"
+        },
+        {
+          "id": "mimic-ttt-full-clean",
+          "name": "Mimic Tic-Tac-Toe Full Clean v1",
+          "summary": "双臂井字棋遥操作示教合并集，1,242 段 10.1 小时，四路相机含 720p 俯视。"
+        }
+      ],
+      "updated": [],
+      "total": 86,
+      "note": "跳过 EgoSteer-Egocentric（8 个公开数据集的仅手部标签再打包）、InternRobotics VLAC-Cut（DROID/ARX 等视频汇总的进度评测集，无动作）、Robo3DSG-Franka（仓库仅 7 个评测文件，训练 demos 未上传）、vLAR/PhysInOne（合成物理视频，非机器人本体数据）、reactive-labs 三个数据集（智能体 RL 环境）、AgiBot GenieSim3.0-Dataset（模型检查点而非数据）、vLAR/LavalObjaverse、PINlab/so101_3cam_skin、gloriaHM SO-101 等小样本仓库。复查 53 条 calibration 含 unknown 的记录（48 个 HF 仓库可列目录）：CJET 与 xphi-stereo-egocentric 仓库已转门控返回 401，其余未见新的内参、外参或深度文件，均保持原值。"
+    },
     {
       "date": "2026-12-14",
       "added": [
