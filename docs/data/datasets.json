@@ -1,8 +1,8 @@
 {
   "meta": {
     "schema_version": 1,
-    "updated_at": "2026-12-16",
-    "count": 86
+    "updated_at": "2026-12-18",
+    "count": 95
   },
   "datasets": [
     {
@@ -6085,6 +6085,651 @@
         "proprioception": "provided",
         "tactile": "not_provided"
       }
+    },
+    {
+      "id": "robotactile",
+      "name": "RoboTactile Dataset",
+      "org": "BAAI",
+      "source_url": "https://huggingface.co/datasets/BAAI/RoboTactile-Dataset",
+      "download_url": "https://huggingface.co/datasets/BAAI/RoboTactile-Dataset",
+      "platform": "multi",
+      "source_type": "sim",
+      "robots": [
+        "Franka",
+        "Kinova",
+        "Rokae",
+        "UR5e",
+        "xArm 7"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language",
+        "tactile"
+      ],
+      "task_types": [
+        "抓取",
+        "放置",
+        "堆叠",
+        "触觉操作"
+      ],
+      "scale": {
+        "episodes": 171600,
+        "hours": 827.57
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "unknown",
+      "train_use": "unknown",
+      "commercial_use": "unknown",
+      "redistribution": "unknown",
+      "last_updated": "2026-12-17",
+      "summary": "五款机械臂的仿真抓放堆叠数据，17.16 万条轨迹、827.57 小时，含三路 RGB 与触觉预览。",
+      "notes": "README 未声明许可证，训练与商用前需向发布方确认；五个机器人只给出系列名，未写到具体型号；120 个目录各自是独立的 LeRobot v3.0 数据集，帧率 25 Hz、320x240。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.state",
+          "observation.ee_position",
+          "observation.ee_quaternion",
+          "action",
+          "stage",
+          "task_index",
+          "observation.images.world_rgb",
+          "observation.images.world_left_rgb",
+          "observation.images.world_right_rgb",
+          "observation.images.right_tactile_preview"
+        ],
+        "fps": 25,
+        "resolution": "320x240",
+        "video_codec": "h264"
+      },
+      "tree": "RoboTactile-Dataset/\n├─ franka/\n│  ├─ apple/\n│  │  └─ 4_normal/\n│  ├─ banana/\n│  └─ ...\n├─ kinova/\n├─ rokae/\n├─ ur5e/\n├─ xarm7/\n├─ README.md\n└─ README_CN.md",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "provided",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "third_person"
+        ],
+        "proprioception": "provided",
+        "tactile": "provided"
+      },
+      "first_seen": "2026-12-18"
+    },
+    {
+      "id": "tri-raiden-multitask-teleop",
+      "name": "Raiden Multi-Task Teleop",
+      "org": "Toyota Research Institute",
+      "source_url": "https://huggingface.co/datasets/TRI-ML/raiden-multitask-teleop",
+      "download_url": "https://huggingface.co/datasets/TRI-ML/raiden-multitask-teleop",
+      "platform": "dual_arm",
+      "source_type": "real",
+      "robots": [
+        "i2rt YAM"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "双臂操作",
+        "厨房操作",
+        "工具使用",
+        "长程任务"
+      ],
+      "scale": {
+        "episodes": 1800,
+        "hours": 22.0
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "train_use": "research_only",
+      "commercial_use": "research_only",
+      "redistribution": "restricted",
+      "last_updated": "2026-12-17",
+      "summary": "TRI 双臂 YAM 遥操作数据，9 项厨房与工具任务各 200 条，共 1,800 条。",
+      "notes": "CC BY-NC 4.0 仅限非商业研究；只收录成功演示，is_demo 全为 True；仓库为 gated，需同意条款后下载；三路相机原生 1280x720，存储为 448x256 AV1，右腕画面旋转 180 度。",
+      "format_detail": {
+        "container": "Parquet + AV1",
+        "fields": [
+          "observation.images.top",
+          "observation.images.left_wrist",
+          "observation.images.right_wrist",
+          "observation.state",
+          "action",
+          "joint_state",
+          "joint_action",
+          "is_demo",
+          "task"
+        ],
+        "fps": 30,
+        "resolution": "448x256",
+        "video_codec": "av1"
+      },
+      "tree": "raiden-multitask-teleop/\n├─ data/\n│  └─ chunk-000/\n│     └─ file-000.parquet\n├─ meta/\n│  ├─ episodes/\n│  ├─ info.json\n│  ├─ stats.json\n│  ├─ tasks.parquet\n│  └─ conversion.json\n├─ videos/\n│  ├─ observation.images.top/\n│  ├─ observation.images.left_wrist/\n│  └─ observation.images.right_wrist/\n└─ README.md",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "provided"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "ego",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      },
+      "first_seen": "2026-12-18"
+    },
+    {
+      "id": "neocambrian-umi-1000",
+      "name": "Neocambrian-UMI-1000",
+      "org": "Neocambrian AI",
+      "source_url": "https://huggingface.co/datasets/neocambrian-ai/Neocambrian-UMI-1000",
+      "download_url": "https://huggingface.co/datasets/neocambrian-ai/Neocambrian-UMI-1000",
+      "platform": "multi",
+      "source_type": "human",
+      "modalities": [
+        "rgb",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "双臂操作",
+        "日常操作",
+        "物体整理"
+      ],
+      "scale": {
+        "episodes": 2665,
+        "hours": 100.4
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "train_use": "research_only",
+      "commercial_use": "research_only",
+      "redistribution": "restricted",
+      "last_updated": "2026-12-16",
+      "summary": "UMI 手持夹爪采集的双臂演示，首期 100.4 小时、2,665 条，覆盖 256 项任务。",
+      "notes": "无机器人本体，由两把 UMI 手持夹爪记录；本次只放出前 100 小时，完整版计划 1,002 小时、27,073 条；CC BY-NC 4.0 限非商业研究；双腕相机 640x480、30 Hz。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "left_wrist_0_camera/rgb/image",
+          "right_wrist_0_camera/rgb/image",
+          "left/position",
+          "left/quaternion_xyzw",
+          "left/gripper",
+          "right/position",
+          "right/quaternion_xyzw",
+          "right/gripper",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "640x480"
+      },
+      "tree": "Neocambrian-UMI-1000/\n├─ data/\n│  ├─ chunk-000/\n│  └─ ...\n├─ meta/\n│  ├─ episodes/\n│  ├─ custom_annotation.json\n│  ├─ custom_metadata.csv\n│  ├─ info.json\n│  ├─ stats.json\n│  └─ tasks.parquet\n├─ videos/\n│  ├─ left_wrist_0_camera/\n│  └─ right_wrist_0_camera/\n├─ samples/\n└─ README.md",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "not_provided",
+        "success": "provided"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "wrist"
+        ],
+        "tactile": "not_provided"
+      },
+      "first_seen": "2026-12-18"
+    },
+    {
+      "id": "brainco-comar-revohuman",
+      "name": "BrainCo CoMaR RevoHuman",
+      "org": "BrainCo",
+      "source_url": "https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman",
+      "download_url": "https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman",
+      "platform": "dexterous_hand",
+      "source_type": "human",
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language",
+        "tactile"
+      ],
+      "task_types": [
+        "双臂操作",
+        "灵巧手操作",
+        "触觉操作",
+        "日常操作"
+      ],
+      "scale": {
+        "episodes": 9447,
+        "hours": 50.51,
+        "size_tb": 1.3
+      },
+      "data_format": "MCAP + JSON",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "last_updated": "2026-12-14",
+      "summary": "BrainCo 触觉手套采集的双臂人类操作数据，MCAP 存储，含头部双目、双腕视频与全指触觉。",
+      "notes": "数据仍在持续上传，当前 9,447 条、50.51 小时、99 项任务，论文称完整版约 100 小时、104 项任务；success 字段是判定标准文本而非逐条成败标签；头部为双目鱼眼 1920x1200、30 Hz，双腕 640x480；手部 21 关节、每手 241 个触觉点。",
+      "format_detail": {
+        "container": "MCAP + JSON",
+        "fields": [
+          "/tracker/{role}/pose_world",
+          "/eef/{side}/pose_cam",
+          "episodes.parquet"
+        ],
+        "fps": 30,
+        "resolution": "1920x1200",
+        "video_codec": "h264"
+      },
+      "tree": "BrainCo-CoMaR-RevoHuman/\n├─ revohuman/\n│  ├─ episodes.parquet\n│  ├─ align_spines_of_row_of_books/\n│  │  ├─ vocab.json\n│  │  ├─ align_spines_of_row_of_books_preview.mp4\n│  │  └─ episode_000001/\n│  └─ ...\n├─ hand_model/\n├─ head_model/\n├─ FORMAT.md\n└─ README.md",
+      "calibration": {
+        "intrinsics": "provided",
+        "extrinsics": "provided",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "provided",
+        "success": "not_provided"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "ego",
+          "wrist"
+        ],
+        "tactile": "provided"
+      },
+      "first_seen": "2026-12-18"
+    },
+    {
+      "id": "touchwam-humanoid-everyday",
+      "name": "TouchWAM-HumanoidEveryday",
+      "org": "PHANES AI",
+      "source_url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-HumanoidEveryday",
+      "download_url": "https://huggingface.co/datasets/PHANES-AI/TouchWAM-HumanoidEveryday",
+      "platform": "humanoid",
+      "source_type": "real",
+      "robots": [
+        "Unitree G1",
+        "Unitree H1"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language",
+        "tactile"
+      ],
+      "task_types": [
+        "人形机器人操作",
+        "双臂操作",
+        "灵巧手操作",
+        "触觉操作"
+      ],
+      "scale": {
+        "episodes": 8916,
+        "hours": 31.64
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "last_updated": "2026-12-15",
+      "summary": "从 Humanoid Everyday 筛选的 G1/H1 轨迹，8,916 条，含触觉与基座系末端位姿。",
+      "notes": "上游为 USC-GVL/humanoid-everyday，本版剥离了原始 float32 深度与 LiDAR 流，并把末端位姿统一到基座系 eef_base_flu_v1；触觉通道保存在磁盘但官方快照加载器暂只加载视频与动作；246 项任务、30 Hz、640x480。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.images.egocentric",
+          "observation.arm_joints",
+          "observation.leg_joints",
+          "observation.hand_joints",
+          "observation.tactile.values",
+          "observation.state.ee_base",
+          "action",
+          "action.ee_base",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "640x480"
+      },
+      "tree": "TouchWAM-HumanoidEveryday/\n├─ core/\n│  ├─ data/\n│  ├─ meta/\n│  └─ videos/\n├─ annotations/\n│  ├─ SNAPSHOT.json\n│  ├─ texts.arrow\n│  └─ subtasks.parquet\n├─ specs/\n├─ MANIFEST.json\n├─ COMPLETE.json\n└─ README.md",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "provided",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 1,
+        "views": [
+          "ego"
+        ],
+        "proprioception": "provided",
+        "tactile": "provided"
+      },
+      "first_seen": "2026-12-18"
+    },
+    {
+      "id": "dexjoco2",
+      "name": "DexJoCo2 LeRobot",
+      "org": "DexJoCo 团队（Brave EAI）",
+      "source_url": "https://huggingface.co/datasets/DexJoCo/DexJoCo2-LeRobot",
+      "download_url": "https://huggingface.co/datasets/DexJoCo/DexJoCo2-LeRobot",
+      "platform": "dexterous_hand",
+      "source_type": "sim",
+      "robots": [
+        "Franka Panda"
+      ],
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action",
+        "language",
+        "tactile"
+      ],
+      "task_types": [
+        "灵巧手操作",
+        "精细操作",
+        "工具使用",
+        "插拔装配"
+      ],
+      "scale": {
+        "episodes": 1800,
+        "hours": 9.4
+      },
+      "data_format": "LeRobot v3.0",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "last_updated": "2026-12-17",
+      "summary": "Isaac Sim 仿真的灵巧手操作数据，18 项任务各 100 条演示，含 TacMap 触觉与指尖力。",
+      "notes": "README 只在 robot_type 写 panda_sharpa，灵巧手具体型号未说明；18 个任务目录各自是独立 LeRobot v3.0 数据集；标准与随机化视频共享同一动作与触觉时间线；状态与动作各 62 维，含双手 22 关节与 9 维腕部位姿。",
+      "format_detail": {
+        "container": "Parquet + AV1/MP4",
+        "fields": [
+          "observation.state",
+          "action",
+          "observation.images.ego",
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.randomized_ego",
+          "observation.images.tactile_left_deform_thumb",
+          "observation.finger_wrench.right",
+          "task_index"
+        ],
+        "fps": 30,
+        "resolution": "640x480",
+        "video_codec": "av1"
+      },
+      "tree": "DexJoCo2-LeRobot/\n├─ assembly/\n│  ├─ data/\n│  ├─ meta/\n│  └─ videos/\n├─ cabinet_retrieval/\n├─ card_swiping/\n├─ ...\n├─ water_plant/\n├─ weigh_boxes/\n└─ README.md",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "not_provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "unknown",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 3,
+        "views": [
+          "ego",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "provided"
+      },
+      "first_seen": "2026-12-18"
+    },
+    {
+      "id": "toyblocks-v2",
+      "name": "ToyBlocks v2 1M",
+      "org": "Allen Institute for AI",
+      "source_url": "https://huggingface.co/datasets/allenai/toyblocks-v2-1M-data",
+      "download_url": "https://huggingface.co/datasets/allenai/toyblocks-v2-1M-data",
+      "platform": "single_arm",
+      "source_type": "sim",
+      "robots": [
+        "Franka FR3",
+        "Robotiq 2F-85"
+      ],
+      "modalities": [
+        "rgb",
+        "depth",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "抓取放置",
+        "堆叠",
+        "翻转",
+        "旋转",
+        "长程任务"
+      ],
+      "scale": {
+        "episodes": 1068507,
+        "hours": 8438,
+        "size_tb": 36.8
+      },
+      "data_format": "LeRobot v3",
+      "license": "ODC-BY 1.0",
+      "license_url": "https://opendatacommons.org/licenses/by/1-0/",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "last_updated": "2026-12-16",
+      "summary": "Ai2 玩具积木仿真操作数据集，106.9 万条成功轨迹、8,438 小时，含深度与相机位姿。",
+      "notes": "25 个数据集分 49 个 part 发布，各 part 可单独下载；每条轨迹只有成功的尝试（整体成功率 87.6%）；相机为 640x360 RGB 与 12 位深度，另附 224x224 压缩深度；场景前沿相机位置与焦距逐条随机化。",
+      "format_detail": {
+        "container": "Parquet + AV1/HEVC",
+        "fields": [
+          "observation.state",
+          "action",
+          "observation.images.camera:front_camera",
+          "observation.images.camera:gripper_camera",
+          "observation.depth.camera:front_camera",
+          "observation.camera_intrinsics.camera:front_camera",
+          "observation.camera_pose.camera:front_camera",
+          "action.high_level_action",
+          "is_episode_successful",
+          "task_index"
+        ],
+        "fps": 25,
+        "resolution": "640x360",
+        "video_codec": "av1"
+      },
+      "tree": "toyblocks-v2-1M-data/\n├─ Skill/\n│  ├─ PickPlace_Stack/\n│  │  └─ PickPlace_Stack_p1of2/\n│  ├─ PickPlace_Unstack/\n│  └─ ...\n├─ LongHorizon/\n├─ AlignWord/\n├─ tools/\n├─ manifest.csv\n└─ README.md",
+      "calibration": {
+        "intrinsics": "provided",
+        "extrinsics": "provided",
+        "depth": "provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "provided",
+        "success": "provided"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      },
+      "first_seen": "2026-12-18"
+    },
+    {
+      "id": "libero-pose",
+      "name": "LIBERO-Pose",
+      "org": "Metric-VLA 团队",
+      "source_url": "https://huggingface.co/datasets/colin1842/LIBERO-Pose",
+      "download_url": "https://huggingface.co/datasets/colin1842/LIBERO-Pose",
+      "platform": "single_arm",
+      "source_type": "sim",
+      "robots": [
+        "Franka Emika Panda"
+      ],
+      "modalities": [
+        "rgb",
+        "depth",
+        "joint_state",
+        "action",
+        "language"
+      ],
+      "task_types": [
+        "物体位姿调整",
+        "抓取放置",
+        "语言条件操作",
+        "基准评测"
+      ],
+      "scale": {
+        "episodes": 15577,
+        "hours": 106.0
+      },
+      "data_format": "LeRobot v2.1",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "train_use": "allowed",
+      "commercial_use": "allowed",
+      "redistribution": "allowed",
+      "last_updated": "2026-12-16",
+      "summary": "Metric-VLA 的 LIBERO 仿真演示与 540 项语言位姿任务评测集，含深度与相机内外参。",
+      "notes": "由 12,500 条教师演示、2,500 对相似物体和 577 条 DAgger 恢复演示组成；540 项评测任务中 180 项涉及训练未见过的物体；外部相机首帧深度、内参与位姿存放在 initial_scenes 中；仓库为 gated。",
+      "format_detail": {
+        "container": "Parquet + MP4",
+        "fields": [
+          "observation.state",
+          "observation.joint_state",
+          "action",
+          "training_anchor",
+          "external_depth_m"
+        ],
+        "fps": 20
+      },
+      "tree": "LIBERO-Pose/\n├─ data/\n│  ├─ chunk-000/\n│  └─ ...\n├─ meta/\n│  ├─ info.json\n│  ├─ episodes.jsonl\n│  ├─ episodes_stats.jsonl\n│  ├─ tasks.jsonl\n│  └─ frames.json\n├─ initial_scenes/\n├─ eval/\n├─ assets/\n│  ├─ objects/\n│  ├─ scenes/\n│  ├─ robosuite/\n│  └─ libero/\n├─ SHA256SUMS\n└─ README.md",
+      "calibration": {
+        "intrinsics": "provided",
+        "extrinsics": "provided",
+        "depth": "provided",
+        "eef_pose": "provided"
+      },
+      "annotation": {
+        "language": "provided",
+        "subtask": "unknown",
+        "success": "unknown"
+      },
+      "sensors": {
+        "cameras": 2,
+        "views": [
+          "third_person",
+          "wrist"
+        ],
+        "proprioception": "provided",
+        "tactile": "not_provided"
+      },
+      "first_seen": "2026-12-18"
+    },
+    {
+      "id": "labimus",
+      "name": "Labimus",
+      "org": "X-Humanoid",
+      "source_url": "https://huggingface.co/datasets/X-Humanoid/Labimus",
+      "download_url": "https://huggingface.co/datasets/X-Humanoid/Labimus",
+      "platform": "humanoid",
+      "source_type": "sim",
+      "modalities": [
+        "rgb",
+        "joint_state",
+        "action"
+      ],
+      "task_types": [
+        "化学实验",
+        "灵巧手操作",
+        "双臂操作",
+        "基准评测"
+      ],
+      "scale": {
+        "size_tb": 0.1
+      },
+      "data_format": "HDF5",
+      "license": "Apache-2.0（仅元数据与脚本）",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "train_use": "unknown",
+      "commercial_use": "unknown",
+      "redistribution": "unknown",
+      "last_updated": "2026-12-17",
+      "summary": "人形机器人化学实验室仿真基准，含实验室 USD 场景、原子任务与连续流程演示轨迹。",
+      "notes": "Apache-2.0 只覆盖元数据与脚本，仿真资产、机器人模型与轨迹遵循各自上游许可，因此训练与商用未定；轨迹为 HDF5 压缩包，卡片未给出具体键名与机器人型号；含 9 个原子任务和 3 条连续流程。",
+      "format_detail": {
+        "container": "HDF5 + tar.gz"
+      },
+      "tree": "Labimus/\n├─ trajectories/\n│  ├─ atomic_tasks/\n│  │  ├─ 101_A-balance_door_opening.tar.gz\n│  │  ├─ 101_B-boat_grasping_and_placement.tar.gz\n│  │  └─ ...\n│  └─ continuous_procedures/\n│     ├─ 101-balance_preparation_and_taring.tar.gz\n│     ├─ 106-pipetting.tar.gz\n│     └─ 108-bimanual_handover.tar.gz\n├─ assets/\n│  └─ labimus_assets.tar.gz\n├─ SHA256SUMS\n└─ README.md",
+      "calibration": {
+        "intrinsics": "unknown",
+        "extrinsics": "unknown",
+        "depth": "unknown",
+        "eef_pose": "unknown"
+      },
+      "annotation": {
+        "language": "unknown",
+        "subtask": "unknown",
+        "success": "unknown"
+      },
+      "first_seen": "2026-12-18"
     }
   ]
 }

@@ -1,9 +1,62 @@
 {
   "meta": {
-    "updated_at": "2026-12-16",
-    "entries": 16
+    "updated_at": "2026-12-18",
+    "entries": 17
   },
   "entries": [
+    {
+      "date": "2026-12-18",
+      "added": [
+        {
+          "id": "robotactile",
+          "name": "RoboTactile Dataset",
+          "summary": "五款机械臂的仿真抓放堆叠数据，17.16 万条轨迹、827.57 小时，含三路 RGB 与触觉预览。"
+        },
+        {
+          "id": "tri-raiden-multitask-teleop",
+          "name": "Raiden Multi-Task Teleop",
+          "summary": "TRI 双臂 YAM 遥操作数据，9 项厨房与工具任务各 200 条，共 1,800 条。"
+        },
+        {
+          "id": "neocambrian-umi-1000",
+          "name": "Neocambrian-UMI-1000",
+          "summary": "UMI 手持夹爪采集的双臂演示，首期 100.4 小时、2,665 条，覆盖 256 项任务。"
+        },
+        {
+          "id": "brainco-comar-revohuman",
+          "name": "BrainCo CoMaR RevoHuman",
+          "summary": "BrainCo 触觉手套采集的双臂人类操作数据，MCAP 存储，含头部双目、双腕视频与全指触觉。"
+        },
+        {
+          "id": "touchwam-humanoid-everyday",
+          "name": "TouchWAM-HumanoidEveryday",
+          "summary": "从 Humanoid Everyday 筛选的 G1/H1 轨迹，8,916 条，含触觉与基座系末端位姿。"
+        },
+        {
+          "id": "dexjoco2",
+          "name": "DexJoCo2 LeRobot",
+          "summary": "Isaac Sim 仿真的灵巧手操作数据，18 项任务各 100 条演示，含 TacMap 触觉与指尖力。"
+        },
+        {
+          "id": "toyblocks-v2",
+          "name": "ToyBlocks v2 1M",
+          "summary": "Ai2 玩具积木仿真操作数据集，106.9 万条成功轨迹、8,438 小时，含深度与相机位姿。"
+        },
+        {
+          "id": "libero-pose",
+          "name": "LIBERO-Pose",
+          "summary": "Metric-VLA 的 LIBERO 仿真演示与 540 项语言位姿任务评测集，含深度与相机内外参。"
+        },
+        {
+          "id": "labimus",
+          "name": "Labimus",
+          "summary": "人形机器人化学实验室仿真基准，含实验室 USD 场景、原子任务与连续流程演示轨迹。"
+        }
+      ],
+      "updated": [],
+      "total": 95,
+      "note": "新增 9 个数据集。核验 52 条旧记录的 calibration 未知字段，HF 文件树中未发现可用标定或深度文件，保持 unknown。跳过的候选包括 SpatialWorld 与 MolmoSpaces-CommonSense（只有场景资产与评测条目、无演示动作）、Multi-GraspSet（抓取位姿而非轨迹）以及 lerobot so101_sim_blue_cube 等小型示例集。"
+    },
     {
       "date": "2026-12-16",
       "added": [
